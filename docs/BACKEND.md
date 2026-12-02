@@ -71,18 +71,33 @@ so a direct Postgres connection is usually unnecessary.
 ## Checking whether the backend is alive
 
 ```bash
+pnpm backend:health
+```
+
+It probes auth and data separately against whatever `apps/mobile/.env` points at, and
+checks what comes back rather than only the status code — any web server answers 200 to
+these paths, so a status-only check passes against something that is not a backend.
+`.github/workflows/backend-health.yml` runs the same script every six hours.
+
+By hand:
+
+```bash
 curl -sS -o /dev/null -w '%{http_code}\n' \
   "https://<ref>.supabase.co/rest/v1/" -H "apikey: <publishable-key>"
 ```
 
 `200` means healthy. `Could not resolve host` means the project is paused or deleted — a
-paused free project stops resolving in DNS entirely. Note that the web app and landing page
-are static files and keep loading regardless, so a working UI does not imply a working
-backend.
+paused free project stops resolving in DNS entirely, and the two look identical from
+outside. Note that the web app and landing page are static files and keep loading
+regardless, so a working UI does not imply a working backend.
+
+**The project this repository points at is currently down.**
+[`BACKEND_HOSTING.md`](BACKEND_HOSTING.md) covers why, whether the data is recoverable,
+and which host to move to.
 
 ## Database inventory
 
-Totals after applying `0001` through `0005`: **20 tables** (RLS enabled on all of them),
+Totals after applying `0001` through `0006`: **20 tables** (RLS enabled on all of them),
 **46 policies**, **8 enum types**, **49 indexes**, **16 triggers**, and **36 functions of our
 own** — 26 callable plus 10 trigger functions. A raw `count(*)` over `pg_proc` in `public`
 reports 72 because `pgcrypto` contributes the rest.
