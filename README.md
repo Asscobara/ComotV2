@@ -67,6 +67,7 @@ For Expo Go and for real signed builds via TestFlight, see
 | Technology stack | [`docs/TECH_STACK.md`](docs/TECH_STACK.md) | ✅ Approved (Expo + Supabase) |
 | Installing on a device | [`docs/IOS_TESTING.md`](docs/IOS_TESTING.md) | ✅ Home-screen install live; EAS configured |
 | Backend resources & connection details | [`docs/BACKEND.md`](docs/BACKEND.md) | ✅ Documented |
+| Where the backend should be hosted | [`docs/BACKEND_HOSTING.md`](docs/BACKEND_HOSTING.md) | ⚠️ **The live backend is down** — options compared, Supabase Pro recommended |
 | Running locally (no cloud project) | [`docs/RUN_LOCALLY.md`](docs/RUN_LOCALLY.md) | ✅ Stack config + seed data |
 | App Store submission | [`docs/APP_STORE.md`](docs/APP_STORE.md) | ✅ Prerequisites done; needs an Apple account |
 | Google Cloud backend | [`docs/GCP_MIGRATION.md`](docs/GCP_MIGRATION.md), [`deploy/gcp/`](deploy/gcp/) | ⏳ Terraform + SQL written and verified; needs a GCP project to apply |

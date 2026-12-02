@@ -21,11 +21,11 @@ created once in your own Supabase account, and the migrations here applied to it
    subdomain of the API URL) and its **publishable/anon key** from *Settings > API*.
 
 2. Apply every migration, in numeric order. `migrations/` currently holds `0001` through
-   `0005`; later ones depend on earlier ones, so order matters. In the dashboard, open
+   `0006`; later ones depend on earlier ones, so order matters. In the dashboard, open
    *SQL Editor* and paste each file in turn, or bundle them into a single paste:
 
 ```bash
-cat supabase/migrations/*.sql > /tmp/comot-setup.sql   # 0001..0005, glob order is numeric
+cat supabase/migrations/*.sql > /tmp/comot-setup.sql   # 0001..0006, glob order is numeric
 ```
 
    With the Supabase CLI instead of the dashboard:
