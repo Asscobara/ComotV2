@@ -1,0 +1,43 @@
+name: Backend Health
+
+# The app and the landing page are static files on GitHub Pages: they keep
+# serving whether or not the backend behind them exists. That is how the
+# backend stayed unreachable for weeks without anything saying so. This job
+# checks it from outside and fails loudly when it is down — a failed scheduled
+# run on the default branch emails the repository owner.
+#
+# The REST probe is also a real query against Postgres, so running it on a
+# schedule is the activity a Supabase Free project needs in order not to be
+# paused for inactivity. Treat that as a side effect worth having, not as the
+# fix: Free projects have been paused despite steady traffic, and the only
+# supported way to stop pausing is a paid plan. See docs/BACKEND_HOSTING.md.
+
+on:
+  schedule:
+    # Every 6 hours. GitHub does not guarantee punctuality for cron triggers,
+    # and it disables scheduled workflows after 60 days with no repository
+    # activity — so this complements an external uptime monitor, not replaces it.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Is the backend answering?
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Falls back to the values committed in apps/mobile/.env, which are the
+      # ones the deployed app uses. Set the secrets only to watch a different
+      # backend — a new project being brought up, say — before committing it.
+      - name: Check the backend
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: node scripts/backend-health.mjs

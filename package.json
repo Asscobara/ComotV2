@@ -12,7 +12,8 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
-    "db:status": "supabase status"
+    "db:status": "supabase status",
+    "backend:health": "node scripts/backend-health.mjs"
   },
   "devDependencies": {
     "turbo": "^2.5.0"
