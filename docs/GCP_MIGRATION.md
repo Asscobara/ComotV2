@@ -73,6 +73,8 @@ any backend yet and which would be the more valuable feature.
 Cloud SQL does not scale to zero. The smallest shared-core instance plus Cloud Run and
 Secret Manager lands somewhere around **$10–20/month**, against Supabase free at $0 or
 Supabase Pro at $25. Cloud Run is near-free at this traffic; the instance is the floor.
+Add the gateway the cut-over needs: near zero as a Cloud Run service, or $18.25/month if
+you front it with a load balancer, which takes this past Supabase Pro.
 
 What you get for it: data in `me-west1`, no project that pauses, backups and
 point-in-time recovery you control, and everything in one cloud. What you take on: VPC-less
@@ -163,12 +165,27 @@ if that bothers you, or disable the triggers for the load.
 
 ## Cutting over
 
-The app points at one Supabase URL today and will need two, because Cloud Run gives each
-service its own hostname. That is the only app change this migration requires:
-`apps/mobile/src/lib/supabase.ts` currently builds a single client from
-`EXPO_PUBLIC_SUPABASE_URL`; it needs to pass the GoTrue URL separately. `supabase-js`
-accepts this through its `auth` options, so the change is confined to that one file and the
-11 files importing the client are unaffected.
+The app points at one Supabase URL today, and Cloud Run gives each service its own
+hostname. **This needs a gateway, not a client change** — an earlier version of this
+document said `supabase-js` could take the auth URL through its `auth` options, and it
+cannot. The client derives every service URL from the one base URL it is given
+(`new URL('auth/v1', baseUrl)`, `new URL('rest/v1', baseUrl)`) and exposes no override;
+the `auth` options cover storage, token refresh and session detection only.
+
+So one hostname has to route `/auth/v1/*` to the GoTrue service and `/rest/v1/*` to
+PostgREST. That is what Supabase's own self-hosted stack uses Kong for, and it is a
+Terraform addition to `deploy/gcp/` that has not been written yet. Two ways to do it:
+
+- **A third Cloud Run service** running nginx or Kong in front of the other two. It scales
+  to zero like the rest, so it adds almost nothing to the bill, and it is the same shape
+  as the Supabase stack the app was written against.
+- **A global external Application Load Balancer** with a serverless NEG per service and a
+  path matcher. More GCP-native, gives one anycast IP and managed certificates, and costs
+  a flat **$18.25/month** for the forwarding rule whether or not anyone uses it — which is
+  most of a Supabase Pro subscription on its own.
+
+Budget for whichever before comparing this plan against managed options; see
+[`BACKEND_HOSTING.md`](BACKEND_HOSTING.md).
 
 Sequence: deploy, load the schema, verify, load the data, point a preview build at the new
 URLs, sign in and walk the flows, then change `.env` and let the Pages deploy ship it. Keep

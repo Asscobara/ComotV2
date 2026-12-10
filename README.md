@@ -78,6 +78,7 @@ pnpm release:check    # what still stands between here and a store release
 | Technology stack | [`docs/TECH_STACK.md`](docs/TECH_STACK.md) | ✅ Approved (Expo + Supabase) |
 | Installing on a device | [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md), [`docs/IOS_TESTING.md`](docs/IOS_TESTING.md) | ✅ Installable from Chrome, Edge and Safari; EAS build and submit wired |
 | Backend resources & connection details | [`docs/BACKEND.md`](docs/BACKEND.md) | ✅ Documented |
+| Where the backend should be hosted | [`docs/BACKEND_HOSTING.md`](docs/BACKEND_HOSTING.md) | ⚠️ **The live backend is down** — options compared, Supabase Pro recommended |
 | Running locally (no cloud project) | [`docs/RUN_LOCALLY.md`](docs/RUN_LOCALLY.md) | ✅ Stack config + seed data |
 | App Store submission | [`docs/APP_STORE.md`](docs/APP_STORE.md) | ✅ Build, submit and listing prepared; needs an Apple account |
 | Google Play submission | [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md) | ✅ Build and submit wired; needs a Play account |
