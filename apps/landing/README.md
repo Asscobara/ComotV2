@@ -24,5 +24,5 @@ python3 -m http.server 8080
 
 - [ ] Wire the waitlist form to a real backend (Formspree / Supabase table) — currently shows a success message only.
 - [ ] Fill `STORE_LINKS` in `download.html` and swap in the official App Store / Google Play badge artwork once the listings exist.
-- [ ] Replace the placeholder `support@comot.app` address in `support.html` and `privacy.html` with a mailbox someone reads — App Review opens both pages.
+- [ ] Replace the placeholder `asscobara@gmail.com` address in `support.html` and `privacy.html` with a mailbox someone reads — App Review opens both pages.
 - [ ] Add analytics (e.g., Plausible).

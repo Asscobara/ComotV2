@@ -44,7 +44,7 @@ Note that Apple's guideline 4.8 means that if you offer Google or Facebook sign-
 also offer Sign in with Apple. Keeping Apple and dropping the other two is a valid way to
 reduce the work; dropping Apple while keeping the others is not.
 
-**2. Replace the placeholder support address.** `support@comot.app` appears in
+**2. Replace the placeholder support address.** `asscobara@gmail.com` appears in
 `apps/landing/privacy.html` and `apps/landing/support.html` and in the listing below. App
 Review opens both pages. Point it at a mailbox you actually read.
 
